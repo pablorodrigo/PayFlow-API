@@ -32,4 +32,12 @@ export default await Env.create(new URL('../', import.meta.url), {
   DB_USER: Env.schema.string(),
   DB_PASSWORD: Env.schema.string.optional(),
   DB_DATABASE: Env.schema.string(),
+
+  // Gateways
+  GATEWAY1_BASE_URL: Env.schema.string.optional(),
+  GATEWAY1_LOGIN_EMAIL: Env.schema.string.optional(),
+  GATEWAY1_LOGIN_TOKEN: Env.schema.string.optional(),
+  GATEWAY2_BASE_URL: Env.schema.string.optional(),
+  GATEWAY2_AUTH_TOKEN: Env.schema.string.optional(),
+  GATEWAY2_AUTH_SECRET: Env.schema.string.optional(),
 })

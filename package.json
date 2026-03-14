@@ -11,7 +11,10 @@
     "test": "node ace test",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "run-migration": "node ace migration:run",
+    "status-migration": "node ace migration:status",
+    "run-sample-seed": "node ace db:seed --files=database/seeders/user_seeder.ts"
   },
   "imports": {
     "#controllers/*": "./app/controllers/*.js",

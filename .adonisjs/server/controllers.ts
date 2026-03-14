@@ -4,5 +4,28 @@
  */
 
 export const controllers = {
-  Health: () => import('#controllers/health_controller'),
+  auth: {
+    Auth: () => import('#controllers/auth/auth_controller'),
+  },
+  clients: {
+    Clients: () => import('#controllers/clients/clients_controller'),
+  },
+  gateways: {
+    Gateways: () => import('#controllers/gateways/gateways_controller'),
+  },
+  health: {
+    Health: () => import('#controllers/health/health_controller'),
+  },
+  products: {
+    Products: () => import('#controllers/products/products_controller'),
+  },
+  purchases: {
+    Purchases: () => import('#controllers/purchases/purchases_controller'),
+  },
+  transactions: {
+    Transactions: () => import('#controllers/transactions/transactions_controller'),
+  },
+  users: {
+    Users: () => import('#controllers/users/users_controller'),
+  },
 }

@@ -1,0 +1,9 @@
+node_modules
+build
+tmp
+.git
+.gitignore
+.idea
+.adonisjs
+npm-debug.log
+.DS_Store

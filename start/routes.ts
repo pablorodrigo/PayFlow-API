@@ -2,10 +2,25 @@ import router from '@adonisjs/core/services/router'
 import env from '#start/env'
 import AutoSwagger from 'adonis-autoswagger'
 import swagger from '#config/swagger'
+import { middleware } from '#start/kernel'
+import { registerPublicRoutes } from './routes/public_routes.js'
+import { registerGatewayRoutes } from './routes/gateway_routes.js'
+import { registerUserRoutes } from './routes/user_routes.js'
+import { registerProductRoutes } from './routes/product_routes.js'
+import { registerClientRoutes } from './routes/client_routes.js'
+import { registerTransactionRoutes } from './routes/transaction_routes.js'
 
-const HealthController = () => import('#controllers/health_controller')
+registerPublicRoutes()
 
-router.get('/', [HealthController, 'show'])
+router
+  .group(() => {
+    registerGatewayRoutes()
+    registerUserRoutes()
+    registerProductRoutes()
+    registerClientRoutes()
+    registerTransactionRoutes()
+  })
+  .use(middleware.auth())
 
 const shouldExposeSwagger =
   env.get('NODE_ENV') === 'development' || env.get('SWAGGER_ENABLED') === true
