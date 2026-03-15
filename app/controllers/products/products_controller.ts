@@ -49,7 +49,7 @@ export default class ProductsController {
    * @summary Criar produto
    * @description Cria um novo produto
    * @tag Products
-   * @requestBody {"name":{"type":"string","example":"Teclado Mecânico"},"amount":{"type":"number","example":25990}}
+   * @requestBody {"name":"Teclado Mecânico","amount":25990}
    * @responseBody 201 - {"data":{"id":10,"name":"Teclado Mecânico","amount":25990}}
    */
   async store({ request, response, serialize }: HttpContext) {
@@ -65,7 +65,7 @@ export default class ProductsController {
    * @description Atualiza um produto existente
    * @tag Products
    * @paramPath id - ID do produto - @type(number) @required
-   * @requestBody {"name":{"type":"string","example":"Teclado Mecânico RGB"},"amount":{"type":"number","example":29990}}
+   * @requestBody {"name":"Teclado Mecânico RGB","amount":29990}
    * @responseBody 200 - {"data":{"id":10,"name":"Teclado Mecânico RGB","amount":29990}}
    */
   async update({ params, request, response, serialize }: HttpContext) {

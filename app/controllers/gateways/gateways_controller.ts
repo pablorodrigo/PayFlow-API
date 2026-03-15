@@ -33,7 +33,7 @@ export default class GatewaysController {
    * @description Atualiza flag de ativação do gateway
    * @tag Gateways
    * @paramPath id - ID do gateway - @type(number) @required
-   * @requestBody {"isActive":{"type":"boolean","example":true}}
+   * @requestBody {"isActive":true}
    * @responseBody 200 - {"data":{"id":1,"name":"Gateway 1","isActive":true,"priority":1}}
    */
   async updateActive({ params, request, response, serialize }: HttpContext) {
@@ -56,7 +56,7 @@ export default class GatewaysController {
    * @description Troca prioridade do gateway informado, ajustando o gateway que estiver na posição alvo
    * @tag Gateways
    * @paramPath id - ID do gateway - @type(number) @required
-   * @requestBody {"priority":{"type":"number","example":1}}
+   * @requestBody {"priority":1}
    * @responseBody 200 - {"data":{"id":2,"name":"Gateway 2","isActive":true,"priority":1}}
    */
   async updatePriority({ params, request, response, serialize }: HttpContext) {

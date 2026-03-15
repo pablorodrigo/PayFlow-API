@@ -9,11 +9,11 @@ export default class AuthController {
    * @summary Realizar login
    * @description Autentica um usuário e retorna token Bearer para rotas privadas
    * @tag Auth
-   * @requestBody {"email":{"type":"string","format":"email","example":"admin@payflow.local"},"password":{"type":"string","example":"123456"}}
+   * @requestBody {"email":"admin@payflow.local","password":"123456"}
    * @responseBody 200 - {"data":{"user":{"id":1,"email":"admin@payflow.local","role":"ADMIN"},"token":{"type":"bearer","token":"oat_xxx"}}}
    * @responseBody 401 - {"message":"Credenciais inválidas"}
    */
-  async login({ request, response, serialize }: HttpContext) {
+  async login({ request, response }: HttpContext) {
     const payload = await request.validateUsing(loginValidator)
 
     try {
@@ -22,12 +22,12 @@ export default class AuthController {
         name: 'api-token',
       })
 
-      return response.ok(
-        serialize({
-          user,
+      return response.ok({
+        data: {
+          user: user.serialize(),
           token: token.toJSON(),
-        })
-      )
+        },
+      })
     } catch (error) {
       if (error instanceof authErrors.E_INVALID_CREDENTIALS) {
         return response.unauthorized({

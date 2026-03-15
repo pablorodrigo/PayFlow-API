@@ -46,7 +46,7 @@ export default class UsersController {
    * @summary Criar usuário
    * @description Cria um novo usuário
    * @tag Users
-   * @requestBody {"email":{"type":"string","format":"email","example":"manager@payflow.local"},"password":{"type":"string","example":"123456"},"role":{"type":"string","enum":["ADMIN","MANAGER","FINANCE","USER"],"example":"MANAGER"}}
+   * @requestBody {"email":"manager@payflow.local","password":"123456","role":"MANAGER"}
    * @responseBody 201 - {"data":{"id":2,"email":"manager@payflow.local","role":"MANAGER"}}
    */
   async store({ request, response, serialize }: HttpContext) {
@@ -62,7 +62,7 @@ export default class UsersController {
    * @description Atualiza campos de um usuário existente
    * @tag Users
    * @paramPath id - ID do usuário - @type(number) @required
-   * @requestBody {"email":{"type":"string","format":"email","example":"novo@email.com"},"password":{"type":"string","example":"123456"},"role":{"type":"string","enum":["ADMIN","MANAGER","FINANCE","USER"],"example":"FINANCE"}}
+   * @requestBody {"email":"novo@email.com","password":"123456","role":"FINANCE"}
    * @responseBody 200 - {"data":{"id":2,"email":"novo@email.com","role":"FINANCE"}}
    */
   async update({ params, request, response, serialize }: HttpContext) {

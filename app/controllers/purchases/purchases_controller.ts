@@ -12,7 +12,7 @@ export default class PurchasesController {
    * @summary Realizar compra
    * @description Cria transação local e tenta cobrança nos gateways ativos por ordem de prioridade
    * @tag Purchases
-   * @requestBody {"clientName":{"type":"string","example":"João Silva"},"clientEmail":{"type":"string","format":"email","example":"joao@email.com"},"cardNumber":{"type":"string","example":"5569000000006063"},"cvv":{"type":"string","example":"010"},"items":{"type":"array","items":{"type":"object","properties":{"productId":{"type":"number","example":1},"quantity":{"type":"number","example":2}}}}}
+   * @requestBody {"clientName":"João Silva","clientEmail":"joao@email.com","cardNumber":"5569000000006063","cvv":"010","items":[{"productId":1,"quantity":2}]}
    * @responseBody 201 - {"data":{"id":1,"status":"APPROVED","amount":2000}}
    * @responseBody 422 - {"message":"Não foi possível processar a cobrança em nenhum gateway ativo"}
    */
