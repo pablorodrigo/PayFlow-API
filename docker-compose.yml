@@ -1,6 +1,6 @@
 services:
   mysql:
-    image: mysql:8.4
+    image: mysql:latest
     container_name: payflow-mysql
     restart: unless-stopped
     environment:
@@ -17,7 +17,10 @@ services:
       retries: 20
 
   gateways-mock:
-    image: matheusprotzen/gateways-mock
+    build:
+      context: ./docker/gateways-mock
+      dockerfile: Dockerfile
+    image: payflow-gateways-mock-local:latest
     container_name: payflow-gateways-mock
     restart: unless-stopped
     ports:

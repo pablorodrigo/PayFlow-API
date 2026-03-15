@@ -161,13 +161,16 @@ Para auxiliar no desenvolvimento, disponibilizamos:
 
 **Com autenticação:**
 ```bash
-docker run -p 3001:3001 -p 3002:3002 matheusprotzen/gateways-mock
+docker compose up --build gateways-mock
 ```
 
 **Sem autenticação:**
 ```bash
-docker run -p 3001:3001 -p 3002:3002 -e REMOVE_AUTH='true' matheusprotzen/gateways-mock
+REMOVE_AUTH=true docker compose up --build gateways-mock
 ```
+
+> Em `15/03/2026`, a imagem `matheusprotzen/gateways-mock` pública está em restart loop.
+> Por isso este projeto usa um mock local compatível em `docker/gateways-mock`.
 
 O Gateway 1 ficará disponível em http://localhost:3001 e o Gateway 2 em http://localhost:3002.
 
